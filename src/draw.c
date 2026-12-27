@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "lebui.h"
+#include "internal.h"
 
 void lebui_fill_bg(const char *color, int rows, int cols) {
     int r;
@@ -14,7 +15,8 @@ void lebui_fill_bg(const char *color, int rows, int cols) {
     }
 }
 
-void lebui_draw_box(int y, int x, int h, int w, const char *title) {
+void lebui_internal_draw_box(int y, int x, int h, int w, const char *title,
+                            int fill) {
     int i;
     int r;
     int tw;
@@ -32,18 +34,27 @@ void lebui_draw_box(int y, int x, int h, int w, const char *title) {
         printf("%s %.*s ", LEBUI_CLR_TITLE, tw, title);
     }
 
+    printf("%s", LEBUI_CLR_BORDER);
     for (r = 1; r < h - 1; r++) {
         lebui_goto(y + r, x);
-        printf("%s|", LEBUI_CLR_BORDER);
-        printf("%s", LEBUI_CLR_MENU);
-        for (i = 0; i < w - 2; i++) putchar(' ');
-        printf("%s|", LEBUI_CLR_BORDER);
+        putchar('|');
+        if (fill && w > 2) {
+            printf("%s", LEBUI_CLR_MENU);
+            lebui_erase_chars(w - 2);
+            printf("%s", LEBUI_CLR_BORDER);
+        }
+        lebui_goto(y + r, x + w - 1);
+        putchar('|');
     }
 
     lebui_goto(y + h - 1, x);
-    printf("%s+", LEBUI_CLR_BORDER);
+    putchar('+');
     for (i = 0; i < w - 2; i++) putchar('-');
     putchar('+');
+}
+
+void lebui_draw_box(int y, int x, int h, int w, const char *title) {
+    lebui_internal_draw_box(y, x, h, w, title, 1);
 }
 
 void lebui_draw_hline(int row, int col, int len, char ch) {

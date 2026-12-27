@@ -83,6 +83,7 @@ void lebui_get_size(lebui_size_t *s);
 void lebui_goto(int row, int col);
 void lebui_clear(void);
 void lebui_clear_line(void);
+void lebui_erase_chars(int count);
 void lebui_hide_cursor(void);
 void lebui_show_cursor(void);
 void lebui_write(const char *s, int len);
@@ -92,6 +93,7 @@ void lebui_flush(void);
 void lebui_fill_bg(const char *color, int rows, int cols);
 void lebui_draw_box(int y, int x, int h, int w, const char *title);
 void lebui_draw_box_shadow(int y, int x, int h, int w, const char *title);
+void lebui_draw_frame_shadow(int y, int x, int h, int w, const char *title);
 void lebui_draw_hline(int row, int col, int len, char ch);
 void lebui_center_text(int row, int bx, int bw, const char *color, const char *text);
 

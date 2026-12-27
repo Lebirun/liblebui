@@ -110,6 +110,10 @@ void lebui_clear_line(void) {
     printf("\033[2K");
 }
 
+void lebui_erase_chars(int count) {
+    if (count > 0) printf("\033[%dX", count);
+}
+
 void lebui_hide_cursor(void) {
     printf("\033[?25l");
 }
